@@ -27,6 +27,11 @@ const App = () => {
   const [votes, setVotes] = useState(Array(anecdotes.length).fill(0));
   const mostVoted = votes.indexOf(Math.max(...votes));
 
+  function generateUniqueNumber(min, max, previous) {
+    const next = Math.floor(Math.random() * max) + min;
+    return next !== previous ? next : generateUniqueNumber(min, max, previous);
+  }
+
   return (
     <div className="flex flex-col items-center gap-2">
       <p>{anecdotes[selected]}</p>
@@ -34,7 +39,9 @@ const App = () => {
 
       <Button
         text="Next Anecdote"
-        handleClick={() => setSelected(Math.floor(Math.random() * 7))}
+        handleClick={() =>
+          setSelected(generateUniqueNumber(0, anecdotes.length, selected))
+        }
       />
       <Button
         text="Vote"
