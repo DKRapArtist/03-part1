@@ -25,6 +25,7 @@ const App = () => {
 
   const [selected, setSelected] = useState(0);
   const [votes, setVotes] = useState(Array(anecdotes.length).fill(0));
+  const mostVoted = votes.indexOf(Math.max(...votes));
 
   return (
     <div className="flex flex-col items-center gap-2">
@@ -45,6 +46,9 @@ const App = () => {
           )
         }
       ></Button>
+      <p>Most Voted Anecdote</p>
+      <p>{anecdotes[mostVoted]}</p>
+      <p>Number Of Votes {votes[mostVoted]} </p>
     </div>
   );
 };
