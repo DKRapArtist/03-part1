@@ -1,5 +1,16 @@
 import { useState } from "react";
 
+const Button = (props) => {
+  return (
+    <button
+      className="w-[200px] bg-rose-400 p-2 text-white"
+      onClick={props.handleClick}
+    >
+      {props.text}
+    </button>
+  );
+};
+
 const App = () => {
   const anecdotes = [
     "If it hurts, do it more often.",
@@ -13,16 +24,27 @@ const App = () => {
   ];
 
   const [selected, setSelected] = useState(0);
+  const [votes, setVotes] = useState(Array(anecdotes.length).fill(0));
 
   return (
     <div className="flex flex-col items-center gap-2">
       <p>{anecdotes[selected]}</p>
-      <button
-        className="w-[200px] bg-rose-400 p-2 text-white"
-        onClick={() => setSelected(Math.floor(Math.random() * 7))}
-      >
-        Next Anecdote
-      </button>
+      <p>Current Votes : {votes[selected]} </p>
+
+      <Button
+        text="Next Anecdote"
+        handleClick={() => setSelected(Math.floor(Math.random() * 7))}
+      />
+      <Button
+        text="Vote"
+        handleClick={() =>
+          setVotes(() =>
+            votes.map((current, index) =>
+              selected === index ? ++current : current,
+            ),
+          )
+        }
+      ></Button>
     </div>
   );
 };
